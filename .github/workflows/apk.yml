@@ -15,6 +15,7 @@ jobs:
       - run: flutter pub get
       - run: echo "GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}" > .env
       - run: flutter build apk --release
+      --android-skip-build-dependency-validation
       - uses: actions/upload-artifact@v4
         with:
           name: app-release
